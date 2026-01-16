@@ -45,53 +45,91 @@ NSI.BossTimelines = NSI.BossTimelines or {}
 -- Category colors for timeline display
 -- Maps category keywords to colors (supports compound categories like "raid damage, debuffs")
 NSI.BossTimelineColors = {
-    -- Damage categories (Red)
-    damage = {0.9, 0.3, 0.3},
-    ["raid damage"] = {0.9, 0.3, 0.3},
+    -- Raid Damage categories
+    ["raid damage"] = {0.71, 0.33, 0.32},   -- #B65552 Red
+    ["raid aoe"] = {0.71, 0.33, 0.32},      -- #B65552 Red
+    ["raid dot"] = {0.76, 0.79, 0.29},      -- #c2ca49 Yellow
+    ["damage"] = {0.71, 0.33, 0.32},        -- #B65552 (fallback)
+    ["singletarget"] = {1.00, 0.45, 0.45},  -- #ff7373 Light Red
 
-    -- Tank categories (Blue)
-    tank = {0.3, 0.5, 0.9},
-    tankbuster = {0.3, 0.5, 0.9},
-    frontal = {0.3, 0.5, 0.9},
+    -- Soak categories
+    ["raid soak"] = {0.75, 0.34, 0.00},     -- #bf5700 Orange
+    ["group soak"] = {0.88, 0.47, 0.19},    -- #e07830 Light Orange
+    ["soak"] = {0.50, 0.00, 0.50},          -- #800080 Purple
 
-    -- Movement categories (Yellow/Orange)
-    movement = {0.9, 0.7, 0.2},
-    knock = {0.9, 0.7, 0.2},
+    -- Debuff categories
+    ["raid debuff"] = {0.61, 0.35, 0.71},   -- #9b59b6 Light Purple
+    ["healing absorb"] = {0.91, 0.30, 0.24},-- #e74c3c Bright Red
+    ["debuffs"] = {0.50, 0.00, 0.50},       -- #800080 Purple
+    ["debuff"] = {0.50, 0.00, 0.50},        -- #800080 Purple
 
-    -- Soak categories (Green)
-    soak = {0.5, 0.9, 0.5},
-    ["group soak"] = {0.5, 0.9, 0.5},
+    -- Tank categories
+    ["tank debuff"] = {0.43, 0.47, 0.74},   -- #6e78bd Deep Blue
+    ["tankbuster"] = {0.43, 0.60, 0.74},    -- #6e98bd Medium Blue
+    ["tank"] = {0.43, 0.60, 0.74},          -- #6e98bd (fallback)
 
-    -- Debuff/Healing categories (Pink/Magenta)
-    debuffs = {0.9, 0.5, 0.7},
-    ["healing absorb"] = {0.9, 0.5, 0.7},
+    -- Movement categories (Green shades)
+    ["movement"] = {0.42, 0.66, 0.31},      -- #6aa84f Dark Green
+    ["frontal"] = {0.46, 0.74, 0.37},       -- #75bc5f Light Green
+    ["knock"] = {0.00, 0.40, 0.00},         -- #006600 Forest Green
+    ["spread"] = {0.10, 0.74, 0.61},        -- #1abc9c Teal
 
-    -- Event/Intermission categories (Purple)
-    intermission = {0.7, 0.4, 0.9},
-    event = {0.7, 0.4, 0.9},
+    -- Utility categories
+    ["dispel"] = {0.00, 0.48, 1.00},        -- #007bff Blue
+    ["interrupt"] = {0.00, 0.75, 1.00},     -- #00bfff Light Sky Blue
+    ["cc"] = {1.00, 1.00, 1.00},            -- #FFFFFF White
+
+    -- Buff/Amp categories
+    ["damage buff"] = {1.00, 0.84, 0.00},   -- #FFD700 Gold
+    ["damage amp"] = {0.95, 0.77, 0.06},    -- #f1c40f Bright Gold
+
+    -- Event/Phase categories
+    ["add spawn"] = {1.00, 1.00, 1.00},     -- #FFFFFF White
+    ["phase change"] = {1.00, 1.00, 1.00},  -- #FFFFFF White
+    ["event"] = {1.00, 1.00, 1.00},         -- #FFFFFF White
+    ["boss immune"] = {0.58, 0.65, 0.65},   -- #95a5a6 Gray
+    ["intermission"] = {0.50, 0.55, 0.55},  -- #7f8c8d Dark Gray
 }
 
 -- Category sort priority (lower = higher priority)
 NSI.BossTimelineCategoryOrder = {
     -- Damage first
-    damage = 1,
     ["raid damage"] = 1,
+    ["raid aoe"] = 1,
+    ["raid dot"] = 1,
+    ["damage"] = 1,
+    ["singletarget"] = 1,
     -- Then soak
-    soak = 2,
+    ["raid soak"] = 2,
     ["group soak"] = 2,
+    ["soak"] = 2,
     -- Then tank
-    tank = 3,
-    tankbuster = 3,
-    frontal = 3,
+    ["tank debuff"] = 3,
+    ["tankbuster"] = 3,
+    ["tank"] = 3,
+    ["frontal"] = 3,
     -- Then debuffs
-    debuffs = 4,
+    ["raid debuff"] = 4,
     ["healing absorb"] = 4,
+    ["debuffs"] = 4,
+    ["debuff"] = 4,
     -- Then movement
-    movement = 5,
-    knock = 5,
+    ["movement"] = 5,
+    ["knock"] = 5,
+    ["spread"] = 5,
+    -- Then utility
+    ["dispel"] = 6,
+    ["interrupt"] = 6,
+    ["cc"] = 6,
+    -- Then buffs/amps
+    ["damage buff"] = 7,
+    ["damage amp"] = 7,
     -- Then events/intermission
-    event = 6,
-    intermission = 6,
+    ["add spawn"] = 8,
+    ["phase change"] = 8,
+    ["event"] = 8,
+    ["boss immune"] = 8,
+    ["intermission"] = 8,
 }
 
 -- Parse a compound category string and return color and sort order
