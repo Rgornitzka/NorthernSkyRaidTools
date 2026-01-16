@@ -6,7 +6,7 @@ local _, NSI = ... -- Internal namespace
 --------------------------------------------------------------------------------
 NSI.BossTimelines[3182] = {
     duration = 540,
-    difficulty = "M",
+    difficulty = "m",
     phases = {
         [1] = {start = 0},
     },
