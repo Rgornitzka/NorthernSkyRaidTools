@@ -98,19 +98,20 @@ NSI.BossTimelineCategoryOrder = {
     ["raid aoe"] = 1,
     ["raid dot"] = 1,
     ["damage"] = 1,
-    ["singletarget"] = 1,
+    ["healing absorb"] = 1,
+    ["raid debuff"] = 1,
     -- Then soak
     ["raid soak"] = 2,
     ["group soak"] = 2,
+    -- Individual damage
     ["soak"] = 2,
+    ["singletarget"] = 2,
     -- Then tank
     ["tank debuff"] = 3,
     ["tankbuster"] = 3,
     ["tank"] = 3,
     ["frontal"] = 3,
     -- Then debuffs
-    ["raid debuff"] = 4,
-    ["healing absorb"] = 4,
     ["debuffs"] = 4,
     ["debuff"] = 4,
     -- Then movement
